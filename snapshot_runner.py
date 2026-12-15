@@ -20,6 +20,7 @@ DEMO_LOGS = [
     {"tx_hash": "0xbbb2", "log_index": 3, "event": "Swap"},
 ]
 
+
 async def rpc_call(session: aiohttp.ClientSession, url: str, method: str, params: list) -> str:
     payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
     for attempt in range(4):
@@ -37,6 +38,7 @@ async def rpc_call(session: aiohttp.ClientSession, url: str, method: str, params
             await asyncio.sleep(backoff_delay(attempt))
     raise RuntimeError(f"RPC failed for {method}")
 
+
 async def build_snapshot(demo: bool) -> dict:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     if demo:
@@ -44,16 +46,16 @@ async def build_snapshot(demo: bool) -> dict:
         gas_gwei = 14.2
         mode = "demo"
     else:
-                     candidates = [
+        candidates = [
             u for u in [
                 os.getenv("QUICKNODE_RPC_URL", "").strip(),
-                "https://rpc.ankr.com/eth",
-                "https://1rpc.io/eth",
-                "https://eth.drpc.org",
-
+                "https://ankr.com",
+                "https://1rpc.io",
+                "https://drpc.org",
             ] if u
         ]
-        block_hex = gas_hex = ""
+        block_hex = ""
+        gas_hex = ""
         async with aiohttp.ClientSession() as session:
             for url in candidates:
                 try:
@@ -62,12 +64,12 @@ async def build_snapshot(demo: bool) -> dict:
                     break
                 except Exception:
                     continue
-        if not block_hex:
+        if not block_hex or not gas_hex:
             raise RuntimeError("All RPC endpoints failed")
-
         latest_block = int(block_hex, 16)
         gas_gwei = round(int(gas_hex, 16) / 1e9, 2)
         mode = "live"
+
     chunks = chunk_block_range(latest_block - 999, latest_block, chunk_size=500)
     unique_logs = deduplicate_logs(DEMO_LOGS)
     return {
@@ -79,6 +81,7 @@ async def build_snapshot(demo: bool) -> dict:
         "sample_unique_logs": len(unique_logs),
     }
 
+
 def write_outputs(snap: dict) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     (DATA_DIR / "latest.json").write_text(json.dumps(snap, indent=2) + "\n", encoding="utf-8")
@@ -89,6 +92,7 @@ def write_outputs(snap: dict) -> None:
         if not exists:
             writer.writeheader()
         writer.writerow(snap)
+
     table = (
         f"{START_MARKER}\n"
         "| Metric | Value |\n"
@@ -109,6 +113,7 @@ def write_outputs(snap: dict) -> None:
     else:
         updated = text.rstrip() + "\n\n## Live Snapshot\n\n" + table + "\n"
     README_PATH.write_text(updated, encoding="utf-8")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
