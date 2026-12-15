@@ -44,10 +44,27 @@ async def build_snapshot(demo: bool) -> dict:
         gas_gwei = 14.2
         mode = "demo"
     else:
-             url = os.getenv("QUICKNODE_RPC_URL") or "https://cloudflare-eth.com"
+                     candidates = [
+            u for u in [
+                os.getenv("QUICKNODE_RPC_URL", "").strip(),
+                "https://rpc.ankr.com/eth",
+                "https://1rpc.io/eth",
+                "https://eth.drpc.org",
+
+            ] if u
+        ]
+        block_hex = gas_hex = ""
         async with aiohttp.ClientSession() as session:
-            block_hex = await rpc_call(session, url, "eth_blockNumber", [])
-            gas_hex = await rpc_call(session, url, "eth_gasPrice", [])
+            for url in candidates:
+                try:
+                    block_hex = await rpc_call(session, url, "eth_blockNumber", [])
+                    gas_hex = await rpc_call(session, url, "eth_gasPrice", [])
+                    break
+                except Exception:
+                    continue
+        if not block_hex:
+            raise RuntimeError("All RPC endpoints failed")
+
         latest_block = int(block_hex, 16)
         gas_gwei = round(int(gas_hex, 16) / 1e9, 2)
         mode = "live"
