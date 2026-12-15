@@ -13,3 +13,16 @@ Async Ethereum on-chain snapshot worker with RPC failover, exponential backoff o
 ```bash
 python snapshot_runner.py --demo
 python -m pytest -q
+
+## Live Snapshot
+
+<!-- SNAPSHOT:START -->
+| Metric | Value |
+| --- | --- |
+| Updated | `2026-12-15 12:16 UTC` |
+| Mode | `live` |
+| Latest block | `26635646` |
+| Gas price | `0.19 Gwei` |
+| Chunks per 1,000 blocks | `2` |
+| Deduplicated sample logs | `2` |
+<!-- SNAPSHOT:END -->
