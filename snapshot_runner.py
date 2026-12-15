@@ -44,7 +44,7 @@ async def build_snapshot(demo: bool) -> dict:
         gas_gwei = 14.2
         mode = "demo"
     else:
-        url = os.getenv("QUICKNODE_RPC_URL") or "https://llamarpc.com"
+        url = os.getenv("QUICKNODE_RPC_URL") or "https://eth.llamarpc.com"
         async with aiohttp.ClientSession() as session:
             block_hex = await rpc_call(session, url, "eth_blockNumber", [])
             gas_hex = await rpc_call(session, url, "eth_gasPrice", [])
