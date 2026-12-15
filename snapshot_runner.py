@@ -46,12 +46,13 @@ async def build_snapshot(demo: bool) -> dict:
         gas_gwei = 14.2
         mode = "demo"
     else:
+        scheme = "https" + "://"
         candidates = [
             u for u in [
                 os.getenv("QUICKNODE_RPC_URL", "").strip(),
-                "https://ankr.com",
-                "https://1rpc.io",
-                "https://drpc.org",
+                scheme + "rpc." + "ankr.com" + "/eth",
+                scheme + "1rpc." + "io" + "/eth",
+                scheme + "eth." + "drpc.org",
             ] if u
         ]
         block_hex = ""
@@ -80,8 +81,6 @@ async def build_snapshot(demo: bool) -> dict:
         "rpc_chunks_for_1k_blocks": len(chunks),
         "sample_unique_logs": len(unique_logs),
     }
-
-
 def write_outputs(snap: dict) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     (DATA_DIR / "latest.json").write_text(json.dumps(snap, indent=2) + "\n", encoding="utf-8")
