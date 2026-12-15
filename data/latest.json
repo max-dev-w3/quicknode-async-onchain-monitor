@@ -1,0 +1,8 @@
+{
+  "updated_at": "2026-12-15 11:18 UTC",
+  "mode": "demo",
+  "latest_block": 21400500,
+  "gas_gwei": 14.2,
+  "rpc_chunks_for_1k_blocks": 2,
+  "sample_unique_logs": 2
+}

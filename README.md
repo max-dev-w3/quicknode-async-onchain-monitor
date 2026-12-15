@@ -1,15 +1,14 @@
 # Quicknode Async On-Chain Monitor
 
-Lightweight asynchronous Python worker designed to poll Quicknode EVM RPC endpoints and process Quicknode Streams webhook payloads in real time.
+## Live Snapshot
 
-## Key Capabilities
-- **Async RPC Polling (`aiohttp`):** Tracks latest block numbers, base gas fees, and transaction density with minimal latency.
-- **Streams Webhook Receiver:** Ready-to-deploy JSON payload normalizer for Quicknode Streams filtered events.
-- **Analytics Export:** Appends structured block & gas telemetry to `CSV` and `JSON` for downstream SQL/BI pipelines.
-
-## Setup
-```bash
-pip install -r requirements.txt
-export QUICKNODE_RPC_URL="https://quiknode.pro"
-python monitor.py
-```
+<!-- SNAPSHOT:START -->
+| Metric | Value |
+| --- | --- |
+| Updated | `2026-12-15 11:18 UTC` |
+| Mode | `demo` |
+| Latest block | `21400500` |
+| Gas price | `14.2 Gwei` |
+| Chunks per 1,000 blocks | `2` |
+| Deduplicated sample logs | `2` |
+<!-- SNAPSHOT:END -->

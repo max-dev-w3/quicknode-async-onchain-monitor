@@ -1,0 +1,25 @@
+name: Update On-Chain Snapshot
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install aiohttp
+      - env:
+          QUICKNODE_RPC_URL: ${{ secrets.QUICKNODE_RPC_URL }}
+        run: python snapshot_runner.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add data/latest.json data/history.csv README.md
+          git diff --cached --quiet || git commit -m "chore: update on-chain snapshot"
+          git push
