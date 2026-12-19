@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-19 11:13 UTC",
+  "updated_at": "2026-12-19 16:15 UTC",
   "mode": "live",
-  "latest_block": 26664035,
-  "gas_gwei": 0.05,
+  "latest_block": 26665540,
+  "gas_gwei": 0.25,
   "rpc_chunks_for_1k_blocks": 2,
   "sample_unique_logs": 2
 }
