@@ -30,3 +30,4 @@ updated_at,mode,latest_block,gas_gwei,rpc_chunks_for_1k_blocks,sample_unique_log
 2026-12-23 03:59 UTC,live,26690570,0.05,2,2
 2026-12-23 12:52 UTC,live,26693208,0.27,2,2
 2026-12-23 22:24 UTC,live,26696041,0.13,2,2
+2026-12-24 04:04 UTC,live,26697728,0.07,2,2
