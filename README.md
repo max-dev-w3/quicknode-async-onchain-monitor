@@ -19,10 +19,10 @@ python -m pytest -q
 <!-- SNAPSHOT:START -->
 | Metric | Value |
 | --- | --- |
-| Updated | `2026-12-29 01:21 UTC` |
+| Updated | `2026-12-29 14:12 UTC` |
 | Mode | `live` |
-| Latest block | `26732663` |
-| Gas price | `0.1 Gwei` |
+| Latest block | `26736490` |
+| Gas price | `0.17 Gwei` |
 | Chunks per 1,000 blocks | `2` |
 | Deduplicated sample logs | `2` |
 <!-- SNAPSHOT:END -->
